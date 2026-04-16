@@ -56,3 +56,7 @@ i18n.cache
 /apps/web/pgdata
 
 .claude
+
+# local scripts (not to be committed)
+scripts/verify-password.mjs
+scripts/AUTH-README.md

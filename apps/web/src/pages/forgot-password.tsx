@@ -31,7 +31,7 @@ export default function ForgotPasswordPage() {
   const onSubmit = async ({ email }: FormValues) => {
     setIsPending(true);
     setError(null);
-    const { error: err } = await authClient.forgetPassword({
+    const { error: err } = await authClient.requestPasswordReset({
       email,
       redirectTo: "/reset-password",
     });
