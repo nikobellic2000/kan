@@ -1,4 +1,5 @@
 import type { SocialProvider } from "better-auth/social-providers";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { t } from "@lingui/core/macro";
@@ -420,6 +421,16 @@ export function Auth({ setIsMagicLinkSent, isSignUp }: AuthProps) {
                     {errors.password.message ??
                       t`Please enter a valid password`}
                   </p>
+                )}
+                {!isSignUp && isEmailSendingEnabled && (
+                  <div className="mt-2 text-right">
+                    <Link
+                      href="/forgot-password"
+                      className="text-xs text-light-900 underline dark:text-dark-900"
+                    >
+                      <Trans>Forgot password?</Trans>
+                    </Link>
+                  </div>
                 )}
               </div>
             )}
